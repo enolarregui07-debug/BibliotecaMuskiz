@@ -1,0 +1,338 @@
+/* ============================================================
+   🔹 RESETEO Y CONFIGURACIÓN GENERAL
+   ============================================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ============================================================
+   🔹 ESTILO GENERAL DEL DOCUMENTO
+   ============================================================ */
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background-color: #fdfdfd;
+  color: #333;
+}
+
+/* ============================================================
+   🔹 ENCABEZADO (HEADER)
+   ============================================================ */
+header {
+  background-color: #8e44ad; /* color morado principal */
+  color: white;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 20;
+}
+
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.header-left img {
+  width: 50px;
+  height: 50px;
+}
+
+header h1 {
+  font-size: 1.8em;
+  margin: 0;
+}
+
+header p {
+  font-size: 1em;
+  font-style: italic;
+  margin: 0;
+}
+
+/* ============================================================
+   🔹 MENÚ PRINCIPAL (NAV)
+   ============================================================ */
+nav {
+  background-color: #8e44ad;
+  padding: 0;
+}
+
+/* Asegurar que el menú quede a la derecha dentro del header */
+.menu {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+
+/* ============================================================
+   🔹 MENÚ CON SUBMENÚS (DROPDOWN)
+   ============================================================ */
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.menu li {
+  display: inline-block;
+  position: relative;
+  margin: 0;
+}
+
+.menu a {
+  display: block;
+  padding: 15px 20px;
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.menu a:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.menu a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: #ffd700;
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.menu a:hover::after {
+  width: 70%;
+}
+
+/* Responsive: menú apilado en pantallas pequeñas */
+@media (max-width: 800px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 20px;
+  }
+
+  .menu {
+    width: 100%;
+  }
+
+  .menu ul {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .menu a {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  .dropdown-content {
+    right: auto;
+    left: 0;
+    transform-origin: top left;
+  }
+}
+
+/* 🔸 Submenú oculto por defecto: oculto con visibility/opacity para animación */
+.dropdown-content {
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  background: #732d91;
+  min-width: 200px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+  padding: 5px 0;
+  z-index: 1000;
+  top: 100%;
+  right: 0;
+  margin-top: -10px;
+  transition: opacity 0.22s cubic-bezier(.2,.9,.2,1), transform 0.22s cubic-bezier(.2,.9,.2,1), margin-top 0.22s;
+  pointer-events: none;
+  transform-origin: top right;
+  transform: translateY(-6px) scale(0.99);
+}
+
+/* 🔸 Estilo vertical de los elementos del submenú */
+.dropdown-content li {
+  width: 100%;
+  margin: 0;
+}
+
+.dropdown-content li a {
+  padding: 12px 20px;
+  color: white;
+  display: block;
+  text-align: left;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.dropdown-content li a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  opacity: 1;
+}
+
+/* Mostrar el submenú solo cuando se haga hover sobre el padre .dropdown */
+.menu li.dropdown:hover > .dropdown-content {
+  visibility: visible;
+  opacity: 1;
+  margin-top: 0;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+
+
+
+
+/* Espacio entre el header y el contenido */
+.header-spacing {
+  height: 30px;
+  background-color: #fdfdfd;
+}
+
+/* ============================================================
+   🔹 SECCIÓN PRINCIPAL / HERO (imagen destacada)
+   ============================================================ */
+.hero {
+  background: url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f')
+    no-repeat center center / cover;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #732d91;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+  font-size: 2em;
+  text-align: center;
+}
+
+
+/* ============================================================
+   🔹 SECCIÓN DE INICIO
+   ============================================================ */
+.inicio {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: #f8f5fb;
+}
+
+.inicio h2 {
+  font-size: 2.2em;
+  color: #732d91;
+  margin-bottom: 10px;
+}
+
+.inicio .intro {
+  font-size: 1.2em;
+  color: #444;
+  max-width: 700px;
+  margin: 0 auto 40px auto;
+  line-height: 1.6;
+}
+
+.inicio .intro-imagen img {
+  width: 80%;
+  max-width: 700px;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  margin-bottom: 50px;
+}
+
+/* 🔸 Bloques de características */
+.features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.feature {
+  background-color: white;
+  border-radius: 15px;
+  width: 250px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.feature:hover {
+  transform: translateY(-8px);
+}
+
+.feature img {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 10px;
+}
+
+.feature h3 {
+  color: #8e44ad;
+  margin-bottom: 10px;
+}
+
+.feature p {
+  color: #555;
+  font-size: 0.95em;
+}
+
+/* 🔸 Llamada a la acción */
+.socio {
+  margin-top: 60px;
+  color: rgb(0, 0, 0);
+  padding: 40px 20px;
+}
+
+.socio h3 {
+  font-size: 1.8em;
+  margin-bottom: 15px;
+}
+
+.socio p {
+  font-size: 1.1em;
+  margin-bottom: 35px;
+}
+
+.socio .boton {
+  background-color: #ffd700;
+  color: #000000;
+  padding: 12px 25px;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.socio .boton:hover {
+  background-color: #f1c40f;
+}
+
+/* ============================================================
+   🔹 PIE DE PÁGINA (FOOTER)
+   ============================================================ */
+footer {
+  background-color: #6a1b9a;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+}
+
+footer a {
+  color: white;
+  text-decoration: none;
+}
+    

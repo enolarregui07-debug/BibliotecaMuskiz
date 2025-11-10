@@ -1,0 +1,362 @@
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background-color: #faf7fc;
+  color: #333;
+  margin: 0;
+}
+
+/* ============================================================
+   🔹 ENCABEZADO (HEADER)
+   ============================================================ */
+header {
+  background-color: #8e44ad; /* color morado principal */
+  color: white;
+  padding: 20px 0;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 2.5em;
+  margin-bottom: 5px;
+}
+
+header p {
+  font-size: 1.2em;
+  font-style: italic;
+}
+
+/* ============================================================
+   🔹 MENÚ PRINCIPAL (NAV)
+   ============================================================ */
+nav {
+  background-color: #732d91; /* tono más oscuro de morado */
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 10px 0;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+nav a:hover {
+  color: #ffd700; /* color dorado al pasar el ratón */
+}
+
+/* ============================================================
+   🔹 MENÚ CON SUBMENÚS (DROPDOWN)
+   ============================================================ */
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background-color: #732d91;
+  text-align: center;
+}
+
+.menu li {
+  display: inline-block;
+  position: relative;
+}
+
+.menu a {
+  display: block;
+  padding: 15px 20px;
+  color: white;
+  text-decoration: none;
+}
+
+/* 🔸 Submenú oculto por defecto */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #732d91;
+  width: 180px;
+  z-index: 1000;
+  flex-direction: column; /* se muestran en columna */
+}
+
+/* 🔸 Estilo vertical de los elementos del submenú */
+.dropdown-content li {
+  width: 100%;
+}
+
+.dropdown-content li a {
+  padding: 10px 15px;
+  color: white;
+  display: block;
+  text-align: left;
+}
+
+.dropdown-content li a:hover {
+  background-color: #555;
+}
+
+/* 🔸 Mostrar el submenú al pasar el ratón */
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* ============================================================
+   🎮 SECCIÓN INTERACTIVA
+   ============================================================ */
+.interactive-section {
+  max-width: 1000px;
+  margin: 60px auto;
+  text-align: center;
+  padding: 20px;
+}
+
+.interactive-section h1 {
+  color: #732d91;
+  font-size: 2.5em;
+  margin-bottom: 15px;
+}
+
+.interactive-section p {
+  font-size: 1.1em;
+  margin-bottom: 40px;
+  color: #555;
+}
+
+.games-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  justify-items: center;
+}
+
+.game-card {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  width: 85%;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.game-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.game-card h2 {
+  color: #8e44ad;
+  margin-bottom: 10px;
+}
+
+.game-card p {
+  font-size: 0.95em;
+  margin-bottom: 20px;
+}
+
+.game-card a {
+  display: inline-block;
+  background-color: #732d91;
+  color: white;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.game-card a:hover {
+  background-color: #a66cd8;
+}
+
+/* ============================================================
+   ⚪ PIE DE PÁGINA
+   ============================================================ */
+
+footer {
+  background-color: #6a1b9a;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+}
+
+footer a {
+  color: white;
+  text-decoration: none;
+}
+
+/* ------------------------------------------------------------
+   BLOQUE UNIFICADO DE MENÚ (copiado de index.css)
+   Asegura que todas las páginas usen el mismo header + menú
+   ------------------------------------------------------------ */
+header {
+  background-color: #8e44ad; /* color morado principal */
+  color: white;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 20;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.header-left img {
+  width: 50px;
+  height: 50px;
+}
+
+header h1 {
+  font-size: 1.8em;
+  margin: 0;
+}
+
+header p {
+  font-size: 1em;
+  font-style: italic;
+  margin: 0;
+}
+
+nav {
+  background-color: #8e44ad;
+  padding: 0;
+}
+
+.menu {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.menu li {
+  display: inline-block;
+  position: relative;
+  margin: 0;
+}
+
+.menu a {
+  display: block;
+  padding: 15px 20px;
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.menu a:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.menu a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: #ffd700;
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.menu a:hover::after {
+  width: 70%;
+}
+
+@media (max-width: 800px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 20px;
+  }
+
+  .menu {
+    width: 100%;
+  }
+
+  .menu ul {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .menu a {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  .dropdown-content {
+    right: auto;
+    left: 0;
+    transform-origin: top left;
+  }
+}
+
+.dropdown-content {
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  background: #732d91;
+  min-width: 200px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+  padding: 5px 0;
+  z-index: 1000;
+  top: 100%;
+  right: 0;
+  margin-top: -10px;
+  transition: opacity 0.22s cubic-bezier(.2,.9,.2,1), transform 0.22s cubic-bezier(.2,.9,.2,1), margin-top 0.22s;
+  pointer-events: none;
+  transform-origin: top right;
+  transform: translateY(-6px) scale(0.99);
+}
+
+.dropdown-content li {
+  width: 100%;
+  margin: 0;
+}
+
+.dropdown-content li a {
+  padding: 12px 20px;
+  color: white;
+  display: block;
+  text-align: left;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.dropdown-content li a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  opacity: 1;
+}
+
+.menu li.dropdown:hover > .dropdown-content {
+  visibility: visible;
+  opacity: 1;
+  margin-top: 0;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.header-spacing {
+  height: 30px;
+  background-color: #fdfdfd;
+}
